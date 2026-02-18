@@ -17,9 +17,9 @@ public class MinCoinExchange {
 
         dp[0] = 0;
 
-        for (int i = 0; i < coins.length; i++) {
-            for (int j = coins[i]; j <= target; j++) {
-                dp[j] = Math.min(dp[j], dp[j - coins[i]] + 1);
+        for (int coin : coins) {
+            for (int j = coin; j <= target; j++) {
+                dp[j] = Math.min(dp[j], dp[j - coin] + 1);
             }
         }
 

@@ -25,4 +25,14 @@ public class Array {
 
         return Math.max(leftMax, rightMax);
     }
+
+    int findMax2(int[] arr) {
+        int max = arr[0];
+        for (int j : arr) {
+            if (j > max) {
+                max = j;
+            }
+        }
+        return max;
+    }
 }

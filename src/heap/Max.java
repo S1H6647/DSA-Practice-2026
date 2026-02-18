@@ -49,7 +49,8 @@ public class Max {
 
             if (leftChild <= n && a[latest] < a[leftChild]) {
                 latest = leftChild;
-            } else if (rightChild <= n && a[latest] < a[rightChild]) {
+            }
+            if (rightChild <= n && a[latest] < a[rightChild]) {
                 latest = rightChild;
             }
 

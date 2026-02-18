@@ -11,13 +11,15 @@ public class DetectCycleUndirected {
     }
 
     static void main() {
-        DetectCycleUndirected d = new DetectCycleUndirected(3);
+        DetectCycleUndirected d = new DetectCycleUndirected(5);
 
         System.out.println(d.union(0, 1));
-        System.out.println(d.union(0, 2));
         System.out.println(d.union(1, 2));
-        System.out.println(d.find(0));
-        System.out.println(d.find(1));
+        System.out.println(d.union(2, 3));
+        System.out.println(d.union(3, 4));
+        System.out.println(d.union(4, 1));
+//        System.out.println(d.find(0));
+//        System.out.println(d.find(1));
     }
 
     int find(int x) {

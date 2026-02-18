@@ -4,7 +4,6 @@ public class Heapify {
     static Max heap = new Max();
 
     static void main() {
-
         heap.insert(10);
         heap.insert(20);
         heap.insert(5);
@@ -13,38 +12,49 @@ public class Heapify {
         heap.insert(18);
         heap.insert(11);
 
-        Heapify heapify = new Heapify();
-        heapify.heapify(heap.a, heap.n, 0);
-
         heap.print();
 
-        heapify.heapSort();
+        Heapify h = new Heapify();
+
+        // build max-heap
+        h.buildMaxHeap(heap.a, heap.n);
+
+        // sort
+        h.heapSort();
+
+        System.out.println();
+        heap.print();
     }
 
-    void heapify(int[] a, int n, int i) {
-        int latest = i;
-        int leftChild = 2 * i + 1;
-        int rightChild = 2 * i + 2;
+    void buildMaxHeap(int[] arr, int n) {
+        for (int i = n / 2 - 1; i >= 0; i--) {
+            heapify(arr, n, i);
+        }
+    }
 
-        if (leftChild < n && a[leftChild] > a[latest]) {
-            latest = leftChild;
-        } else if (rightChild < n && a[rightChild] > a[latest]) {
-            latest = rightChild;
+    void heapify(int[] arr, int n, int i) {
+        int largest = i;
+        int left = 2 * i + 1;
+        int right = 2 * i + 2;
+
+        if (left < n && arr[left] > arr[largest]) {
+            largest = left;
+        }
+        if (right < n && arr[right] > arr[largest]) {
+            largest = right;
         }
 
-        if (latest != i) {
-            heap.swap(a, latest, i);
-            heapify(a, n, latest);
+        if (largest != i) {
+            heap.swap(arr, largest, i);
+            heapify(arr, n, largest);
         }
     }
 
     void heapSort() {
-        for (int i = heap.n; i > 0; i--) {
+        // heap.n should be size-1 or size? assume heap.n is size
+        for (int i = heap.n - 1; i > 0; i--) {
             heap.swap(heap.a, 0, i);
-            heapify(heap.a, i, 0);
+            heapify(heap.a, i, 0); // heap size shrinks to i
         }
-
-        System.out.println();
-        heap.print();
     }
 }

@@ -4,8 +4,8 @@ import java.util.Arrays;
 
 public class LongestCommonSubsequence {
     static void main() {
-        String string1 = "abaaba";
-        String string2 = "babbab";
+        String string1 = "xyyxxy";
+        String string2 = "xxyxxyy";
 
         int[][] dp = new int[string1.length() + 1][string2.length() + 1];
 
